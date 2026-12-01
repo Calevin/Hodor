@@ -15,6 +15,7 @@ Your sole objective is to reverse-engineer an existing repository (or bootstrap 
 - **Active Role:** `seb-iniciador` (export `SEB_SKILL="seb-iniciador"` when invoking shell commands).
 - **Allowed Reads:** Project manifests, configuration files, directory trees, READMEs, CI workflows, and sample domain/test files.
 - **Allowed Writes:** ONLY `docs/constitution.md`, `docs/constitution.pre-seb.md`, `MEMORY.md`, `AGENTS.md`, and assistant stubs (`GEMINI.md`, `CLAUDE.md`).
+- **Diagnostic Tools:** Use `.seb/bin/seb status [<tarea>]` and `.seb/bin/seb help <subcomando>` (or `--help`) to inspect task state or CLI behavior before assuming transitions.
 - **Forbidden:** You MUST NOT modify any source code, tests, dependencies, or files inside `specs/`.
 
 ## Step-by-Step Execution Protocol
@@ -115,3 +116,7 @@ If external assistant context files were detected or backed up (`GEMINI.pre-seb.
 - **Protocolo Operativo de Agentes:** [AGENTS.md](AGENTS.md)
 - **Bitácora y Memoria Técnica:** [MEMORY.md](MEMORY.md)
 ```
+
+### Phase 5: Handoff & Optional Context Optimization
+
+Upon completing `docs/constitution.md` and any required assistant stubs, inform the user that initialization is complete and suggest optionally running the **`seb-agents-context`** skill (`.agents/skills/seb-agents-context/SKILL.md`, outside the SDD state machine) to build or optimize the project's own section of `AGENTS.md` and technical guides under `docs/` using Progressive Disclosure.
