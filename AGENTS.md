@@ -14,4 +14,31 @@ Este repositorio opera bajo **`seb-harness`** (SDD + Verificación Determinista)
 <!-- END seb-harness:managed -->
 
 ## Instrucciones Propias del Proyecto
-<!-- Escribe aquí directivas específicas de tu proyecto. Todo contenido fuera de los marcadores se conserva intacto en cada actualización. -->
+
+### Comandos Esenciales
+
+```bash
+direnv exec . ./mvnw clean compile   # Compilacion (requiere devShell Nix para JAVA_HOME)
+direnv exec . ./mvnw test            # Suite completa (integracion requiere Docker)
+direnv exec . ./mvnw test-compile    # Compilacion estricta y validacion de anotaciones
+docker compose up -d                 # PostgreSQL 17 local para desarrollo
+```
+
+### Arquitectura (Vista Macro)
+
+- **Stack:** Java 25 (Virtual Threads), Spring Boot 4.0.4, Spring Security OAuth2 Authorization Server, Spring Data JPA, Spring Session JDBC, Flyway, PostgreSQL 17 y Thymeleaf.
+- **Estructura raiz:** `src/main/java/com/calevin/hodor/` (`application/` e `infrastructure/`), `src/main/resources/` (configuracion, `db/migration/` y vistas `templates/`), `src/test/` (unitarios, slice tests y Testcontainers), `docs/` (constitucion, casos de uso y guias) y `specs/` (artefactos SDD).
+- **Estilo arquitectonico:** Monolito modular IdP (OAuth2/OIDC con firma RS256) organizado en capas de aplicacion e infraestructura desacopladas, con esquema gestionado por Flyway (`database-first`).
+
+### Documentacion (Progressive Disclosure)
+
+- **No leas toda la documentacion por adelantado.**
+- Consulta unicamente el archivo que corresponda a tu tarea actual segun este mapa:
+
+| Cuándo leer | Ruta |
+| :--- | :--- |
+| Antes de disenar cambios, tocar arquitectura o agregar dependencias | `docs/constitution.md` |
+| Ante errores de entorno (NixOS/Docker) o antes de proponer enfoques tecnicos | `MEMORY.md` |
+| Al consultar o modificar comportamiento funcional del sistema | `docs/use-cases/README.md` |
+| Al implementar DTOs, entidades JPA, migraciones Flyway o seguridad OAuth2 | `docs/backend/conventions.md` |
+| Al escribir o depurar tests en Spring Boot 4, MockMvc o Testcontainers | `docs/testing/testing-guide.md` |
